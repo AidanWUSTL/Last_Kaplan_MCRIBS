@@ -9,11 +9,11 @@ then
 	echo "Performs neckcropping and conforming to isotropic"
 else
 	SUBJID=$1
-	if [ "x`imglob RawT2/${SUBJID}.nii*`" = "x" ]
-	then
-			echo "The Raw T2 file RawT2/$1 does not exist"
-			exit 1;
-	fi
+	#if [ "x`imglob RawT2/${SUBJID}.nii*`" = "x" ]
+	#then
+	#		echo "The Raw T2 file RawT2/$1 does not exist"
+	#		exit 1;
+	#fi
 
 	mkdir -p $T2NECKCROPPEDISO
 	
