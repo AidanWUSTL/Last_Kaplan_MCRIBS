@@ -212,7 +212,6 @@ def require_regions_mask(config, section, config_vars, stack, verbose=0, with_co
         cortical_hull_dmap=cortical_hull_dmap,
         temp=config.get(section, 'temp_dir', vars=config_vars),
         merge_bs_cb=True,
-        threads = threads
     )
     if cortical_hull_dmap:
         neoctx.push_output(stack, cortical_hull_dmap)
@@ -225,11 +224,11 @@ def require_brain_mask(config, section, config_vars, stack, verbose=0, keep_regi
     brain_mask = config.get(section, 'brain_mask', vars=config_vars)
     if os.path.isfile(brain_mask):
         return brain_mask
-    require_input_brain_mask(config, section, config_vars, stack, verbose, threads = threads)
+    require_input_brain_mask(config, section, config_vars, stack, verbose)
     if keep_regions_mask:
-        require_regions_mask(config, section, config_vars, None, verbose, threads = threads)
+        require_regions_mask(config, section, config_vars, None, verbose)
     else:
-        require_regions_mask(config, section, config_vars, stack, verbose, threads = threads)
+        require_regions_mask(config, section, config_vars, stack, verbose)
     if verbose > 0:
         print("Resampling brain mask to standard RAS space")
     neoctx.binarize(
@@ -410,7 +409,7 @@ def require_ventricles_dmap(config, section, config_vars, stack, verbose=0):
 # ------------------------------------------------------------------------------
 def require_cortical_hull_dmap(config, section, config_vars, stack, verbose=0, threads = 0):
     """Compute distance map of cortical hull."""
-    require_regions_mask(config, section, config_vars, stack, verbose, threads = threads)
+    require_regions_mask(config, section, config_vars, stack, verbose)
     return config.get(section, 'cortical_hull_dmap', vars=config_vars)
 
 
@@ -504,11 +503,11 @@ def recon_neonatal_cortex(config, section, config_vars,
         # images to the standard RAS space defined by the regions_mask / brain_mask
         if recon_brain or recon_bs_cb_mesh or recon_cerebrum or recon_white or recon_pial:
             require_brain_mask(config, section, config_vars, stack, verbose,
-                               keep_regions_mask=keep_regions_mask, threads = threads)
+                               keep_regions_mask=keep_regions_mask)
         elif keep_regions_mask:
             # create regions mask only, skip surface reconstruction
 
-            require_regions_mask(config, section, config_vars, stack=None, verbose=verbose, with_cortical_hull_dmap=False, threads = threads)
+            require_regions_mask(config, section, config_vars, stack=None, verbose=verbose, with_cortical_hull_dmap=False)
         #quit()
         if (recon_white or recon_pial) and (float(white_opts.get("edge-distance", 1.)) > 0. or float(pial_opts.get("edge-distance", 1.)) > 0.):
             if not os.path.isfile(t2w_image):
@@ -639,7 +638,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                        subcortex_mask=deep_gray_matter_mask,
                                        cortical_hull_dmap=cortical_hull_dmap,
                                        ventricles_dmap=ventricles_dmap,
-                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts, threads = threads,
+                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts,
                                        debug_white=debug_white)
 
             # remove initial surface mesh
@@ -679,7 +678,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         wm_mask=wm_mask, gm_mask=gm_mask, brain_mask=brain_mask,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
-                                        temp=temp_dir, check=check, opts=pial_opts, threads=threads,
+                                        temp=temp_dir, check=check, opts=pial_opts,
                                         debug_pial=debug_pial, debug_white=debug_white)
 
             except Exception as e:
@@ -692,7 +691,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                        subcortex_mask=deep_gray_matter_mask,
                                        cortical_hull_dmap=cortical_hull_dmap,
                                        ventricles_dmap=ventricles_dmap,
-                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts, threads = threads,
+                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts,
                                        debug_white=debug_white)
 
                 # resplit
@@ -718,7 +717,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         wm_mask=wm_mask, gm_mask=gm_mask, brain_mask=brain_mask,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
-                                        temp=temp_dir, check=check, opts=pial_opts, threads=threads,
+                                        temp=temp_dir, check=check, opts=pial_opts,
                                         debug_pial=debug_pial, debug_white=debug_white)
 
             # remove inner-cortical surface
@@ -1020,7 +1019,6 @@ for session in sessions:
                                   check=args.check,
                                   join_tol = args.join_tol,
                                   use_fast_collision = args.fastcollision,
-                                  threads=int(args.threads),
                                   debug_white=args.debugwhite,
                                   debug_pial=args.debugpial)
     except Exception as e:
