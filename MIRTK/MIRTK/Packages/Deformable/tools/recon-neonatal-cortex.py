@@ -638,8 +638,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                        subcortex_mask=deep_gray_matter_mask,
                                        cortical_hull_dmap=cortical_hull_dmap,
                                        ventricles_dmap=ventricles_dmap,
-                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts,
-                                       debug_white=debug_white)
+                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts)
 
             # remove initial surface mesh
             #if not with_cerebrum_mesh:
@@ -679,7 +678,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
                                         temp=temp_dir, check=check, opts=pial_opts,
-                                        debug_pial=debug_pial, debug_white=debug_white)
+                                        debug_pial=debug_pial)
 
             except Exception as e:
                 # rerun white generation with inward push forces, then rerun pial
@@ -691,8 +690,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                        subcortex_mask=deep_gray_matter_mask,
                                        cortical_hull_dmap=cortical_hull_dmap,
                                        ventricles_dmap=ventricles_dmap,
-                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts,
-                                       debug_white=debug_white)
+                                       temp=temp_dir, check=check, use_fast_collision=use_fast_collision, opts=white_opts)
 
                 # resplit
                 if with_white_mesh:
@@ -718,7 +716,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
                                         temp=temp_dir, check=check, opts=pial_opts,
-                                        debug_pial=debug_pial, debug_white=debug_white)
+                                        debug_pial=debug_pial)
 
             # remove inner-cortical surface
             if not with_white_mesh:
