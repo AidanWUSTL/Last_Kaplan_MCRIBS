@@ -677,8 +677,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         wm_mask=wm_mask, gm_mask=gm_mask, brain_mask=brain_mask,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
-                                        temp=temp_dir, check=check, opts=pial_opts,
-                                        debug_pial=debug_pial)
+                                        temp=temp_dir, check=check, opts=pial_opts)
 
             except Exception as e:
                 # rerun white generation with inward push forces, then rerun pial
@@ -715,8 +714,7 @@ def recon_neonatal_cortex(config, section, config_vars,
                                         wm_mask=wm_mask, gm_mask=gm_mask, brain_mask=brain_mask,
                                         white_mesh=white_mesh, bs_cb_mesh=bs_cb_mesh_2,
                                         outside_white_mesh=pial_outside_white_surface,
-                                        temp=temp_dir, check=check, opts=pial_opts,
-                                        debug_pial=debug_pial)
+                                        temp=temp_dir, check=check, opts=pial_opts)
 
             # remove inner-cortical surface
             if not with_white_mesh:
